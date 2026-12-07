@@ -2,7 +2,7 @@
 
 模块路径：`vnpy.trader.constant`
 
-本模块中的所有常量类均继承自标准库 `enum.Enum`。
+本模块中的所有常量类均继承自标准库`enum.Enum`。
 
 ---
 
@@ -71,7 +71,7 @@
 | `OrderType.FAK` | `"FAK"` | Fill and Kill（立即成交剩余自动撤销） |
 | `OrderType.FOK` | `"FOK"` | Fill or Kill（全部立即成交否则全部撤销） |
 | `OrderType.RFQ` | `"询价"` | 询价请求 |
-| `OrderType.ETF` | `"ETF"` | ETF 申赎 |
+| `OrderType.ETF` | `"ETF"` | ETF申赎 |
 
 ---
 
@@ -84,15 +84,15 @@
 
 ---
 
-## `Interval`（K 线周期）
+## `Interval`（K线周期）
 
 | 枚举成员 | 字符串值 | 说明 |
 | --- | --- | --- |
-| `Interval.MINUTE` | `"1m"` | 1 分钟线 |
-| `Interval.HOUR` | `"1h"` | 1 小时线 |
+| `Interval.MINUTE` | `"1m"` | 1分钟线 |
+| `Interval.HOUR` | `"1h"` | 1小时线 |
 | `Interval.DAILY` | `"d"` | 日线 |
 | `Interval.WEEKLY` | `"w"` | 周线 |
-| `Interval.TICK` | `"tick"` | Tick 级数据 |
+| `Interval.TICK` | `"tick"` | Tick级数据 |
 
 ---
 
@@ -127,7 +127,7 @@
 | `Exchange.SGE` | `"SGE"` | 上海黄金交易所 |
 | `Exchange.WXE` | `"WXE"` | 无锡不锈钢电子交易中心 |
 | `Exchange.CFETS` | `"CFETS"` | 全国银行间同业拆借中心 |
-| `Exchange.XBOND` | `"XBOND"` | CFETS X-Bond 匿名交易系统 |
+| `Exchange.XBOND` | `"XBOND"` | CFETS X-Bond匿名交易系统 |
 
 ### 境外及特殊交易所标识
 

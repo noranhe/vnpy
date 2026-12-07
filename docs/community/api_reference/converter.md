@@ -19,7 +19,7 @@ class PositionHolding:
 | --- | --- | --- |
 | `vt_symbol` | `str` | 本地合约代码 |
 | `exchange` | `Exchange` | 所属交易所 |
-| `active_orders` | `dict[str, OrderData]` | 活动委托字典（键为 `vt_orderid`） |
+| `active_orders` | `dict[str, OrderData]` | 活动委托字典（键为`vt_orderid`） |
 | `long_pos` / `long_yd` / `long_td` | `float` | 多头总仓、昨仓、今仓 |
 | `short_pos` / `short_yd` / `short_td` | `float` | 空头总仓、昨仓、今仓 |
 | `long_pos_frozen` / `long_yd_frozen` / `long_td_frozen` | `float` | 多头总冻结、昨仓冻结、今仓冻结 |
@@ -48,13 +48,13 @@ class OffsetConverter:
     def __init__(self, oms_engine: OmsEngine) -> None: ...
 ```
 
-维护接口下各合约的 `PositionHolding`，按交易所规则及锁仓/净仓标志拆分委托请求。
+维护接口下各合约的`PositionHolding`，按交易所规则及锁仓/净仓标志拆分委托请求。
 
 ### 属性
 
 | 属性名 | 类型 | 说明 |
 | --- | --- | --- |
-| `holdings` | `dict[str, PositionHolding]` | 各合约持仓跟踪字典（键为 `vt_symbol`） |
+| `holdings` | `dict[str, PositionHolding]` | 各合约持仓跟踪字典（键为`vt_symbol`） |
 
 ### 方法
 
@@ -73,5 +73,5 @@ def convert_order_request(
 def is_convert_required(self, vt_symbol: str) -> bool
 ```
 
-- `convert_order_request`：无需转换时原样返回 `[req]`；否则按 `lock`、`net` 或 `SHFE / INE` 规则分发至 `PositionHolding` 拆分。
-- `is_convert_required`：未找到合约或 `contract.net_position == True` 时返回 `False`。
+- `convert_order_request`：无需转换时原样返回`[req]`；否则按`lock`、`net`或`SHFE / INE`规则分发至`PositionHolding`拆分。
+- `is_convert_required`：未找到合约或`contract.net_position == True`时返回`False`。

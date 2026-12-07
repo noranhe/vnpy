@@ -28,7 +28,7 @@ class Event:
 | 属性名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `type` | `str` | 必填 | 事件类型字符串（用于匹配已注册的监听函数列表） |
-| `data` | `Any` | `None` | 事件携带的数据载荷（如 `TickData`、`OrderData` 等；`EVENT_TIMER` 时为 `None`） |
+| `data` | `Any` | `None` | 事件携带的数据载荷（如`TickData`、`OrderData`等；`EVENT_TIMER`时为`None`） |
 
 ---
 
@@ -39,7 +39,7 @@ class EventEngine:
     def __init__(self, interval: int = 1) -> None: ...
 ```
 
-线程安全的事件驱动引擎，`interval` 为 `EVENT_TIMER` 定时触发间隔秒数（默认 `1` 秒）。
+线程安全的事件驱动引擎，`interval`为`EVENT_TIMER`定时触发间隔秒数（默认`1`秒）。
 
 ### 方法
 
@@ -53,15 +53,15 @@ def register_general(self, handler: HandlerType) -> None
 def unregister_general(self, handler: HandlerType) -> None
 ```
 
-- `register_general`：注册接收所有类型事件的通用监听函数（在对应 `type` 的监听函数执行完毕后调用）。
+- `register_general`：注册接收所有类型事件的通用监听函数（在对应`type`的监听函数执行完毕后调用）。
 
 ---
 
 ## 标准事件常量
 
-`EVENT_TIMER` 定义于 `vnpy.event`（同时在 `vnpy.trader.event` 中重导出），其余业务事件常量均定义于 `vnpy.trader.event`：
+`EVENT_TIMER`定义于`vnpy.event`（同时在`vnpy.trader.event`中重导出），其余业务事件常量均定义于`vnpy.trader.event`：
 
-| 常量名 | 所属模块 | 字符串值 | `event.data` 类型 | 定向派生事件（由 `BaseGateway` 同时推入） |
+| 常量名 | 所属模块 | 字符串值 | `event.data`类型 | 定向派生事件（由`BaseGateway`同时推入） |
 | --- | --- | --- | --- | --- |
 | `EVENT_TIMER` | `vnpy.event` | `"eTimer"` | `None` | 无 |
 | `EVENT_TICK` | `vnpy.trader.event` | `"eTick."` | `TickData` | `EVENT_TICK + tick.vt_symbol` |

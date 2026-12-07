@@ -13,11 +13,11 @@ TRADER_DIR: Path
 TEMP_DIR: Path
 ```
 
-模块导入时自动定位运行工作目录与配置缓存目录，并将 `str(TRADER_DIR)` 加入 `sys.path`：
-- 若启动时的当前工作目录（`Path.cwd()`）下已存在 `.vntrader` 文件夹，则 `TRADER_DIR` 取当前工作目录，`TEMP_DIR` 为其下的 `.vntrader`（可用于单机多目录隔离运行）；
-- 否则 `TRADER_DIR` 取系统用户主目录（`Path.home()`），并在主目录下自动创建 `.vntrader` 文件夹作为 `TEMP_DIR`。
+模块导入时自动定位运行工作目录与配置缓存目录，并将`str(TRADER_DIR)`加入`sys.path`：
+- 若启动时的当前工作目录（`Path.cwd()`）下已存在`.vntrader`文件夹，则`TRADER_DIR`取当前工作目录，`TEMP_DIR`为其下的`.vntrader`（可用于单机多目录隔离运行）；
+- 否则`TRADER_DIR`取系统用户主目录（`Path.home()`），并在主目录下自动创建`.vntrader`文件夹作为`TEMP_DIR`。
 
-### 代码解析、路径与 JSON 函数
+### 代码解析、路径与JSON函数
 
 ```python
 def extract_vt_symbol(vt_symbol: str) -> tuple[str, Exchange]
@@ -29,7 +29,7 @@ def load_json(filename: str) -> dict
 def save_json(filename: str, data: dict) -> None
 ```
 
-- `get_file_path` / `get_folder_path` / `load_json` / `save_json`：均基于 `TEMP_DIR`（`.vntrader`）拼接路径；`load_json` 在目标文件不存在时自动创建空文件并返回 `{}`。
+- `get_file_path` / `get_folder_path` / `load_json` / `save_json`：均基于`TEMP_DIR`（`.vntrader`）拼接路径；`load_json`在目标文件不存在时自动创建空文件并返回`{}`。
 
 ### 数值取整与辅助函数
 
@@ -41,7 +41,7 @@ def get_digits(value: float) -> int
 def virtual(func: Callable) -> Callable
 ```
 
-- `round_to` / `floor_to` / `ceil_to`：按最小变动单位 `target` 执行十进制四舍五入、向下取整或向上取整。
+- `round_to` / `floor_to` / `ceil_to`：按最小变动单位`target`执行十进制四舍五入、向下取整或向上取整。
 
 ---
 
@@ -59,17 +59,17 @@ class BarGenerator:
     ) -> None: ...
 ```
 
-两级 K 线合成器（Tick 合成 1 分钟线，1 分钟线合成多分钟、小时或日线）。
+两级K线合成器（Tick合成1分钟线，1分钟线合成多分钟、小时或日线）。
 
 ### 构造参数
 
 | 参数名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `on_bar` | `Callable[[BarData], None]` | 必填 | 1 分钟 K 线合成完毕时的回调函数 |
-| `window` | `int` | `0` | 二级合成周期窗口大小（合成 N 分钟线时必须能整除 60：2, 3, 5, 6, 10, 15, 20, 30） |
-| `on_window_bar` | `Callable[[BarData], None] \| None` | `None` | 二级多周期 K 线合成完毕时的回调函数 |
+| `on_bar` | `Callable[[BarData], None]` | 必填 | 1分钟K线合成完毕时的回调函数 |
+| `window` | `int` | `0` | 二级合成周期窗口大小（合成N分钟线时必须能整除60：2, 3, 5, 6, 10, 15, 20, 30） |
+| `on_window_bar` | `Callable[[BarData], None] \| None` | `None` | 二级多周期K线合成完毕时的回调函数 |
 | `interval` | `Interval` | `Interval.MINUTE` | 二级合成周期单位（`Interval.MINUTE` / `HOUR` / `DAILY`） |
-| `daily_end` | `time \| None` | `None` | 当 `interval == Interval.DAILY` 时必填的每日收盘最后一根 1 分钟 K 线时间（如国内 15:00 收盘传 `time(14, 59)`；未传时抛出 `RuntimeError`） |
+| `daily_end` | `time \| None` | `None` | 当`interval == Interval.DAILY`时必填的每日收盘最后一根1分钟K线时间（如国内15:00收盘传`time(14, 59)`；未传时抛出`RuntimeError`） |
 
 ### 方法
 
@@ -83,7 +83,7 @@ def update_bar_daily_window(self, bar: BarData) -> None
 def generate(self) -> BarData | None
 ```
 
-- `generate`：强制完成当前未走完的 1 分钟 K 线并立即触发 `on_bar`。
+- `generate`：强制完成当前未走完的1分钟K线并立即触发`on_bar`。
 
 ---
 
@@ -94,23 +94,23 @@ class ArrayManager:
     def __init__(self, size: int = 100) -> None: ...
 ```
 
-固定长度 `numpy.ndarray` 滑动窗口容器与 `TA-Lib` 技术指标计算器。
+固定长度`numpy.ndarray`滑动窗口容器与`TA-Lib`技术指标计算器。
 
 ### 属性
 
 | 属性名 | 类型 | 说明 |
 | --- | --- | --- |
-| `count` | `int` | 已推入的 K 线累计数量（初始为 `0`） |
-| `size` | `int` | 滑动窗口数组长度（默认 `100`） |
-| `inited` | `bool` | 是否已完成初始化（`count >= size` 时为 `True`） |
-| `open` / `high` / `low` / `close` | `np.ndarray` | 开、高、低、收价格一维数组（长度为 `size`）|
-| `volume` / `turnover` / `open_interest` | `np.ndarray` | 成交量、成交额、持仓量一维数组（长度为 `size`）|
+| `count` | `int` | 已推入的K线累计数量（初始为`0`） |
+| `size` | `int` | 滑动窗口数组长度（默认`100`） |
+| `inited` | `bool` | 是否已完成初始化（`count >= size`时为`True`） |
+| `open` / `high` / `low` / `close` | `np.ndarray` | 开、高、低、收价格一维数组（长度为`size`）|
+| `volume` / `turnover` / `open_interest` | `np.ndarray` | 成交量、成交额、持仓量一维数组（长度为`size`）|
 
 ### 方法
 
-所有指标方法均支持关键字参数 `array: bool = False`：
-- 当 `array=False`（默认）时，返回最新一根 K 线对应的标量值（`float` 或 `tuple[float, ...]`）；
-- 当 `array=True` 时，返回完整的 `np.ndarray`（或 `tuple[np.ndarray, ...]`）。
+所有指标方法均支持关键字参数`array: bool = False`：
+- 当`array=False`（默认）时，返回最新一根K线对应的标量值（`float`或`tuple[float, ...]`）；
+- 当`array=True`时，返回完整的`np.ndarray`（或`tuple[np.ndarray, ...]`）。
 
 ```python
 def update_bar(self, bar: BarData) -> None

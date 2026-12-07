@@ -2,7 +2,7 @@
 
 模块路径：`vnpy.trader.object`
 
-本模块中的所有数据容器与请求对象均使用 `@dataclass` 定义。
+本模块中的所有数据容器与请求对象均使用`@dataclass`定义。
 
 ---
 
@@ -29,7 +29,7 @@ ACTIVE_STATUSES: set[Status] = {Status.SUBMITTING, Status.NOTTRADED, Status.PART
 
 ## `TickData`
 
-继承自 `BaseData`。记录最新成交、五档盘口快照与日内统计信息。初始化后自动生成 `self.vt_symbol = f"{self.symbol}.{self.exchange.value}"`。
+继承自`BaseData`。记录最新成交、五档盘口快照与日内统计信息。初始化后自动生成`self.vt_symbol = f"{self.symbol}.{self.exchange.value}"`。
 
 | 字段名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -60,15 +60,15 @@ ACTIVE_STATUSES: set[Status] = {Status.SUBMITTING, Status.NOTTRADED, Status.PART
 
 ## `BarData`
 
-继承自 `BaseData`。记录某一周期的 K 线数据。初始化后自动生成 `self.vt_symbol`。
+继承自`BaseData`。记录某一周期的K线数据。初始化后自动生成`self.vt_symbol`。
 
 | 字段名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `gateway_name` | `str` | 必填 | 接口名称 |
 | `symbol` | `str` | 必填 | 合约代码 |
 | `exchange` | `Exchange` | 必填 | 交易所枚举 |
-| `datetime` | `datetime` | 必填 | K 线开始时间戳（带时区） |
-| `interval` | `Interval \| None` | `None` | K 线周期枚举 |
+| `datetime` | `datetime` | 必填 | K线开始时间戳（带时区） |
+| `interval` | `Interval \| None` | `None` | K线周期枚举 |
 | `volume` | `float` | `0` | 当前周期成交量 |
 | `turnover` | `float` | `0` | 当前周期成交额 |
 | `open_interest` | `float` | `0` | 持仓量 |
@@ -82,7 +82,7 @@ ACTIVE_STATUSES: set[Status] = {Status.SUBMITTING, Status.NOTTRADED, Status.PART
 
 ## `OrderData`
 
-继承自 `BaseData`。跟踪单笔委托的最新状态。初始化后自动生成 `vt_symbol` 与 `vt_orderid`。
+继承自`BaseData`。跟踪单笔委托的最新状态。初始化后自动生成`vt_symbol`与`vt_orderid`。
 
 | 字段名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -111,7 +111,7 @@ def create_cancel_request(self) -> CancelRequest
 
 ## `TradeData`
 
-继承自 `BaseData`。记录单笔成交回报（一笔 `OrderData` 可能分批产生多笔 `TradeData`）。
+继承自`BaseData`。记录单笔成交回报（一笔`OrderData`可能分批产生多笔`TradeData`）。
 
 | 字段名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -133,7 +133,7 @@ def create_cancel_request(self) -> CancelRequest
 
 ## `PositionData`
 
-继承自 `BaseData`。记录单个合约在特定方向上的持仓信息。
+继承自`BaseData`。记录单个合约在特定方向上的持仓信息。
 
 | 字段名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -153,7 +153,7 @@ def create_cancel_request(self) -> CancelRequest
 
 ## `AccountData`
 
-继承自 `BaseData`。记录资金账户余额与冻结信息。
+继承自`BaseData`。记录资金账户余额与冻结信息。
 
 | 字段名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -168,7 +168,7 @@ def create_cancel_request(self) -> CancelRequest
 
 ## `LogData`
 
-继承自 `BaseData`。记录日志消息内容与级别。
+继承自`BaseData`。记录日志消息内容与级别。
 
 | 字段名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -181,7 +181,7 @@ def create_cancel_request(self) -> CancelRequest
 
 ## `ContractData`
 
-继承自 `BaseData`。记录可交易合约的基础规格信息。
+继承自`BaseData`。记录可交易合约的基础规格信息。
 
 | 字段名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -196,9 +196,9 @@ def create_cancel_request(self) -> CancelRequest
 | `max_volume` | `float \| None` | `None` | 最大委托数量 |
 | `stop_supported` | `bool` | `False` | 柜台是否支持原生停止单 |
 | `net_position` | `bool` | `False` | 是否采用净持仓模式 |
-| `history_data` | `bool` | `False` | 接口是否提供历史 K 线查询 |
+| `history_data` | `bool` | `False` | 接口是否提供历史K线查询 |
 | `option_strike` | `float \| None` | `None` | 期权行权价 |
-| `option_underlying` | `str \| None` | `None` | 期权标的物 `vt_symbol` |
+| `option_underlying` | `str \| None` | `None` | 期权标的物`vt_symbol` |
 | `option_type` | `OptionType \| None` | `None` | 期权类型（看涨/看跌） |
 | `option_listed` | `datetime \| None` | `None` | 期权上市日 |
 | `option_expiry` | `datetime \| None` | `None` | 期权到期日 |
@@ -210,7 +210,7 @@ def create_cancel_request(self) -> CancelRequest
 
 ## `QuoteData`
 
-继承自 `BaseData`。记录双边报价的最新状态。
+继承自`BaseData`。记录双边报价的最新状态。
 
 | 字段名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |

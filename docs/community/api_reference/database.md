@@ -4,27 +4,27 @@
 
 ---
 
-## `DB_TZ` 与 `convert_tz`
+## `DB_TZ`与`convert_tz`
 
 ```python
 DB_TZ: ZoneInfo
 def convert_tz(dt: datetime) -> datetime
 ```
 
-- `DB_TZ`：数据库时区对象（读取自 `SETTINGS["database.timezone"]`）。
-- `convert_tz`：将带时区的 `datetime` 转换至 `DB_TZ` 并去除去除时区信息以便写入底层数据库。
+- `DB_TZ`：数据库时区对象（读取自`SETTINGS["database.timezone"]`）。
+- `convert_tz`：将带时区的`datetime`转换至`DB_TZ`并去除去除时区信息以便写入底层数据库。
 
 ---
 
 ## `BarOverview`
 
-单合约、单周期 K 线数据的汇总信息对象（`@dataclass`）。
+单合约、单周期K线数据的汇总信息对象（`@dataclass`）。
 
 | 字段名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `symbol` | `str` | `""` | 合约代码 |
 | `exchange` | `Exchange \| None` | `None` | 交易所枚举 |
-| `interval` | `Interval \| None` | `None` | K 线周期枚举 |
+| `interval` | `Interval \| None` | `None` | K线周期枚举 |
 | `count` | `int` | `0` | 数据总条数 |
 | `start` | `datetime \| None` | `None` | 首条记录时间 |
 | `end` | `datetime \| None` | `None` | 末条记录时间 |
@@ -33,7 +33,7 @@ def convert_tz(dt: datetime) -> datetime
 
 ## `TickOverview`
 
-单合约 Tick 数据的汇总信息对象（`@dataclass`）。
+单合约Tick数据的汇总信息对象（`@dataclass`）。
 
 | 字段名 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ def get_bar_overview(self) -> list[BarOverview]
 def get_tick_overview(self) -> list[TickOverview]
 ```
 
-- `save_bar_data` / `save_tick_data`：批量写入 K 线或 Tick 列表；当 `stream=True`（如实盘录制）时仅增量更新汇总
+- `save_bar_data` / `save_tick_data`：批量写入K线或Tick列表；当`stream=True`（如实盘录制）时仅增量更新汇总
 表结束时间与计数，不重新全表扫描统计。
 - `delete_bar_data` / `delete_tick_data`：删除该合约（及周期）下的全部数据并返回删除条数。
 
@@ -115,4 +115,4 @@ def get_tick_overview(self) -> list[TickOverview]
 def get_database() -> BaseDatabase
 ```
 
-获取全局数据库单例（未安装所配置的数据库模块时默认回退加载默认的 `vnpy_sqlite`）。
+获取全局数据库单例（未安装所配置的数据库模块时默认回退加载默认的`vnpy_sqlite`）。

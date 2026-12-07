@@ -6,24 +6,24 @@
 
 `BollChannelStrategy`在15分钟K线上结合三个常见技术指标生成交易信号：
 
-- **布林带通道（`BOLL`）**：由最近`boll_window`根15分钟K线的均值与`boll_dev`倍标准差构成上轨`boll_up`和下轨`boll_down`，作为突破触发价位。
-- **顺势指标（`CCI`）**：计算周期为`cci_window`的顺势指标`cci_value`，用正负值判断当前方向过滤。
-- **平均真实波幅（`ATR`）**：计算周期为`atr_window`的真实波幅`atr_value`，结合止损倍数`sl_multiplier`计算持仓期间的移动止损距离。
+- 布林带通道（`BOLL`）：由最近`boll_window`根15分钟K线的均值与`boll_dev`倍标准差构成上轨`boll_up`和下轨`boll_down`，作为突破触发价位。
+- 顺势指标（`CCI`）：计算周期为`cci_window`的顺势指标`cci_value`，用正负值过滤开仓方向。
+- 平均真实波幅（`ATR`）：计算周期为`atr_window`的真实波幅`atr_value`，结合止损倍数`sl_multiplier`计算持仓期间的移动止损距离。
 
 每当一根新的15分钟K线走完时，策略先撤销上一根K线的未成交委托，再按当前持仓状态执行对应分支：
 
-- **空仓（`pos == 0`）**：`cci_value > 0`时在`boll_up`挂买入停止单开多（`buy`）；`cci_value < 0`时在`boll_down`挂卖出停止单开空（`short`）。
-- **持多（`pos > 0`）**：跟踪持仓以来最高价`intra_trade_high`，在`intra_trade_high - atr_value * sl_multiplier`处挂卖出停止单平多（`sell`）。
-- **持空（`pos < 0`）**：跟踪持仓以来最低价`intra_trade_low`，在`intra_trade_low + atr_value * sl_multiplier`处挂买入停止单平空（`cover`）。
+- 空仓（`pos == 0`）：`cci_value > 0`时在`boll_up`挂买入停止单开多（`buy`）；`cci_value < 0`时在`boll_down`挂卖出停止单开空（`short`）。
+- 持多（`pos > 0`）：跟踪持仓以来最高价`intra_trade_high`，在`intra_trade_high - atr_value * sl_multiplier`处挂卖出停止单平多（`sell`）。
+- 持空（`pos < 0`）：跟踪持仓以来最低价`intra_trade_low`，在`intra_trade_low + atr_value * sl_multiplier`处挂买入停止单平空（`cover`）。
 
-> 本示例策略仅用于演示`CtaTemplate`的回调机制、多周期K线合成与本地停止单用法，刻意保持结构简洁，不构成任何交易建议。
+> 本示例策略仅用于演示`CtaTemplate`的回调机制、多周期K线合成与本地停止单用法，不构成任何交易建议。
 
 ---
 
 ## 前置条件与文件约定
 
-- **环境依赖**：Python 3.13，已安装`vnpy`与`vnpy_ctastrategy`。
-- **策略文件位置与命名**：
+- 环境依赖：Python 3.13，已安装`vnpy`与`vnpy_ctastrategy`。
+- 策略文件位置与命名：
   - 自定义策略文件放置在VeighNa运行目录下的[strategies](../app/cta_strategy.md#jump)文件夹中，即可被图形界面自动扫描加载。
   - 文件名采用下划线风格（如`boll_channel_strategy.py`），类名采用驼峰风格（如`BollChannelStrategy`）。
   - 自建策略的类名不要与内置示例策略重名，否则图形界面只会显示其中一个。
@@ -134,8 +134,8 @@ class BollChannelStrategy(CtaTemplate):
 
 需要注意以下两点：
 
-- **K线合成与缓存**：`BarGenerator`的多周期合成规则与`ArrayManager`（默认长度`100`）的缓存机制见[行情、K线合成与序列容器](../concepts/data_pipeline.md)。
-- **生命周期与数据预热**：`load_bar(10)`回放10个自然日的历史K线预热指标。`on_init`返回后`inited`置为`True`，`on_start`返回后`trading`置为`True`（请勿在`on_start`内下单），`on_stop`返回后`trading`置为`False`并自动撤单同步变量；完整机制见[回测与实盘同构机制及撮合规则](../concepts/backtest_and_livetrading.md)。
+- K线合成与缓存：`BarGenerator`的多周期合成规则与`ArrayManager`（默认长度`100`）的缓存机制见[行情、K线合成与序列容器](../concepts/data_pipeline.md)。
+- 生命周期与数据预热：`load_bar(10)`回放10个自然日的历史K线预热指标。`on_init`返回后`inited`置为`True`，`on_start`返回后`trading`置为`True`（**请勿在`on_start`内下单**），`on_stop`返回后`trading`置为`False`并自动撤单同步变量；完整机制见[回测与实盘同构机制及撮合规则](../concepts/backtest_and_livetrading.md)。
 
 ### 3. 行情接收与多周期合成
 
@@ -197,10 +197,10 @@ class BollChannelStrategy(CtaTemplate):
 
 代码要点说明：
 
-1. **先调用`self.cancel_all()`**：每根新K线开始时指标与挂单价都会更新，先撤掉上一周期未成交的挂单，避免新旧委托并存。
-2. **检查`am.inited`**：在历史K线数量未达到`ArrayManager.size`前直接返回，避免指标出现无效值。
-3. **发送委托与停止单**：通过`buy`/`sell`/`short`/`cover`发出开平仓委托，示例中的第三个位置参数`True`对应`stop=True`（发送本地停止单）。四个下单指令的开平语义、停止单触发及`lock`/`net`转换机制详见[委托流转与持仓管理](../concepts/order_and_position.md)。
-4. **调用`self.put_event()`**：通知图形界面刷新指标变量显示（仅在`self.inited`为`True`后生效）。
+1. 先调用`self.cancel_all()`：每根新K线开始时指标与挂单价都会更新，先撤掉上一周期未成交的挂单，避免新旧委托并存。
+2. 检查`am.inited`：在历史K线数量未达到`ArrayManager.size`前直接返回，避免指标出现无效值。
+3. 发送委托与停止单：通过`buy`/`sell`/`short`/`cover`发出开平仓委托，示例中的第三个位置参数`True`对应`stop=True`（发送本地停止单）。四个下单指令的开平语义、停止单触发及`lock`/`net`转换机制详见[委托流转与持仓管理](../concepts/order_and_position.md)。
+4. 调用`self.put_event()`：通知图形界面刷新指标变量显示（仅在`self.inited`为`True`后生效）。
 
 ### 5. 委托与成交回报回调
 
@@ -224,22 +224,20 @@ class BollChannelStrategy(CtaTemplate):
 
 ## 其他常用参数与辅助方法
 
-- **历史数据预热**：`load_bar(days, interval=Interval.MINUTE, callback=None, use_database=False)`按自然日加载历史K线并回放给`callback`（默认`self.on_bar`）；`use_database=False`时依次尝试交易接口、数据服务、本地数据库，设为`True`则直接读本地数据库。Tick级策略改用`load_tick(days)`。
-- **环境与通知**：`get_pricetick()`、`get_size()`、`get_engine_type()`分别查询最小变动价位、合约乘数以及当前处于实盘还是回测；`send_notification(msg)`（兼容`send_email`）通过全局配置的邮箱或微信推送通知（需`inited`为`True`）。完整方法签名见[CTA策略模板API参考](../api_reference/cta_template.md)。
+- 历史数据预热：`load_bar(days, interval=Interval.MINUTE, callback=None, use_database=False)`按自然日加载历史K线并回放给`callback`（默认`self.on_bar`）；`use_database=False`时依次尝试交易接口、数据服务、本地数据库，设为`True`则直接读本地数据库。Tick级策略改用`load_tick(days)`。
+- 环境与通知：`get_pricetick()`、`get_size()`、`get_engine_type()`分别查询最小变动价位、合约乘数以及当前处于实盘还是回测；`send_notification(msg)`（兼容`send_email`）通过全局配置的邮箱或微信推送通知（需`inited`为`True`）。完整方法签名见[CTA策略模板API参考](../api_reference/cta_template.md)。
 
 ---
 
 ## 回测、实盘与延伸阅读
 
-由于VeighNa采用回测与实盘同构架构，写好的策略类无需修改代码即可分别接入回测引擎或实盘引擎运行：
-
-- **历史回测与参数优化**：
+- 历史回测与参数优化：
   - 脚本回测与多进程优化见[CTA策略回测与优化](../howto/cta_backtest.md)（首次接触可先看[脚本回测快速上手](../install/quickstart_backtest.md)）。
   - 图形界面回测见[CtaBacktester模块](../app/cta_backtester.md)。
-- **实盘运行**：
+- 实盘运行：
   - 图形界面托管运行见[CtaStrategy应用模块](../app/cta_strategy.md)。
   - 无界面脚本托管运行见[无界面实盘运行](../howto/no_ui_trading.md)。
-- **核心机制与接口参考**：
+- 核心机制与接口参考：
   - [回测与实盘同构机制及撮合规则](../concepts/backtest_and_livetrading.md)：了解限价单与本地停止单在K线回测中的具体撮合逻辑。
   - [委托流转与持仓管理](../concepts/order_and_position.md)：深入了解本地停止单状态流转与`OffsetConverter`开平转换机制。
   - [策略模板API参考](../api_reference/cta_template.md)：查阅`CtaTemplate`、`TargetPosTemplate`、`CtaSignal`与`StopOrder`的完整接口参考。

@@ -12,7 +12,7 @@ EVALUATE_FUNC = Callable[[dict], dict]
 KEY_FUNC = Callable[[tuple], float]
 ```
 
-- `OUTPUT_FUNC`：进度与日志输出函数（默认 `print`）。
+- `OUTPUT_FUNC`：进度与日志输出函数（默认`print`）。
 - `EVALUATE_FUNC`：单组参数评估函数，接收参数字典并返回单次评估结果。
 - `KEY_FUNC`：排序键函数，从单次评估结果中提取用于降序排列的目标数值。
 
@@ -48,7 +48,7 @@ def set_target(self, target_name: str) -> None
 def generate_settings(self) -> list[dict]
 ```
 
-- `add_parameter`：不传 `end` 或 `step` 时添加固定值 `[start]`，均传入时按 `step` 步进生成范围候选列表，返回 `(是否成功, 提示信息)`。
+- `add_parameter`：不传`end`或`step`时添加固定值`[start]`，均传入时按`step`步进生成范围候选列表，返回`(是否成功, 提示信息)`。
 
 ---
 
@@ -84,6 +84,6 @@ def run_ga_optimization(
 ) -> list[tuple]
 ```
 
-- `check_optimization_setting`：校验参数组合列表与 `target_name` 是否均非空，未通过时调用 `output` 提示并返回 `False`。
-- `run_bf_optimization`：多进程穷举评估全部参数组合，按 `key_func` 降序返回结果列表（`max_workers=None` 时默认使用系统 CPU 核心数）。
-- `run_ga_optimization`：多进程执行遗传算法参数寻优并缓存已评估组合，按 `key_func` 降序返回结果列表（未指定时默认取 `mu = int(pop_size * 0.8)`、`lambda_ = pop_size`、`mutpb = 1.0 - cxpb`）。
+- `check_optimization_setting`：校验参数组合列表与`target_name`是否均非空，未通过时调用`output`提示并返回`False`。
+- `run_bf_optimization`：多进程穷举评估全部参数组合，按`key_func`降序返回结果列表（`max_workers=None`时默认使用系统CPU核心数）。
+- `run_ga_optimization`：多进程执行遗传算法参数寻优并缓存已评估组合，按`key_func`降序返回结果列表（未指定时默认取`mu = int(pop_size * 0.8)`、`lambda_ = pop_size`、`mutpb = 1.0 - cxpb`）。

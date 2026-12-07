@@ -49,9 +49,9 @@ class MainEngine:
 | 属性名 | 类型 | 说明 |
 | --- | --- | --- |
 | `event_engine` | `EventEngine` | 事件驱动引擎实例 |
-| `gateways` | `dict[str, BaseGateway]` | 已注册交易接口字典（键为 `gateway_name`） |
-| `engines` | `dict[str, BaseEngine]` | 已注册子引擎字典（键为 `engine_name`） |
-| `apps` | `dict[str, BaseApp]` | 已注册应用模块字典（键为 `app_name`） |
+| `gateways` | `dict[str, BaseGateway]` | 已注册交易接口字典（键为`gateway_name`） |
+| `engines` | `dict[str, BaseEngine]` | 已注册子引擎字典（键为`engine_name`） |
+| `apps` | `dict[str, BaseApp]` | 已注册应用模块字典（键为`app_name`） |
 | `exchanges` | `list[Exchange]` | 已注册接口支持的交易所列表 |
 
 ### 组件注册与查询方法
@@ -69,8 +69,8 @@ def get_all_apps(self) -> list[BaseApp]
 def get_all_exchanges(self) -> list[Exchange]
 ```
 
-- `add_gateway`：实例化并注册交易接口并返回该实例（`gateway_name` 为空字符串时使用 `gateway_class.default_name`）。
-- `add_app`：注册应用模块并实例化返回其关联的 `app.engine_class` 业务子引擎。
+- `add_gateway`：实例化并注册交易接口并返回该实例（`gateway_name`为空字符串时使用`gateway_class.default_name`）。
+- `add_app`：注册应用模块并实例化返回其关联的`app.engine_class`业务子引擎。
 
 ### 交易指令、通知与关闭方法
 
@@ -87,9 +87,9 @@ def send_notification(self, content: str, subject: str | None = None) -> None
 def close(self) -> None
 ```
 
-- `send_order` / `send_quote`：返回本地委托号 `vt_orderid` 或报价号 `vt_quoteid`；未找到指定接口时返回 `""`。
-- `query_history`：未找到指定接口时返回 `[]`。
-- `send_notification`：同时向已配置的邮件与微信渠道发送通知（`subject` 缺省取当前时间字符串）。
+- `send_order` / `send_quote`：返回本地委托号`vt_orderid`或报价号`vt_quoteid`；未找到指定接口时返回`""`。
+- `query_history`：未找到指定接口时返回`[]`。
+- `send_notification`：同时向已配置的邮件与微信渠道发送通知（`subject`缺省取当前时间字符串）。
 
 ---
 
@@ -100,7 +100,7 @@ class OmsEngine(BaseEngine):
     def __init__(self, main_engine: MainEngine, event_engine: EventEngine) -> None: ...
 ```
 
-订单管理子引擎（`engine_name = "oms"`），维护全市场最新状态内存缓存与各接口的 `OffsetConverter`。
+订单管理子引擎（`engine_name = "oms"`），维护全市场最新状态内存缓存与各接口的`OffsetConverter`。
 
 ### 属性
 
@@ -116,7 +116,7 @@ class OmsEngine(BaseEngine):
 | `quotes` / `active_quotes` | `dict[str, QuoteData]` | `vt_quoteid` |
 | `offset_converters` | `dict[str, OffsetConverter]` | `gateway_name` |
 
-### 方法（均同步绑定在 `MainEngine` 上）
+### 方法（均同步绑定在`MainEngine`上）
 
 ```python
 def get_tick(self, vt_symbol: str) -> TickData | None
@@ -157,7 +157,7 @@ class LogEngine(BaseEngine):
     def __init__(self, main_engine: MainEngine, event_engine: EventEngine) -> None: ...
 ```
 
-日志子引擎（`engine_name = "log"`），默认注册监听 `EVENT_LOG`。输出开关、日志级别（`DEBUG` ~ `CRITICAL`）、终端打印及文件落盘（默认写入 `.vntrader/log/vt_YYYYMMDD.log`）分别由 `SETTINGS` 中的 `log.active`、`log.level`、`log.console`、`log.file` 控制。
+日志子引擎（`engine_name = "log"`），默认注册监听`EVENT_LOG`。输出开关、日志级别（`DEBUG` ~ `CRITICAL`）、终端打印及文件落盘（默认写入`.vntrader/log/vt_YYYYMMDD.log`）分别由`SETTINGS`中的`log.active`、`log.level`、`log.console`、`log.file`控制。
 
 ### 方法
 
@@ -175,7 +175,7 @@ class EmailEngine(BaseEngine):
     def __init__(self, main_engine: MainEngine, event_engine: EventEngine) -> None: ...
 ```
 
-邮件通知子引擎（`engine_name = "email"`），读取 `SETTINGS["email.*"]` 配置并通过后台线程发送邮件。
+邮件通知子引擎（`engine_name = "email"`），读取`SETTINGS["email.*"]`配置并通过后台线程发送邮件。
 
 ### 方法
 
@@ -184,7 +184,7 @@ def send_email(self, subject: str, content: str, receiver: str | None = None) ->
 def close(self) -> None
 ```
 
-- `send_email`：未指定 `receiver` 时默认使用 `SETTINGS["email.receiver"]`。
+- `send_email`：未指定`receiver`时默认使用`SETTINGS["email.receiver"]`。
 
 ---
 
@@ -196,7 +196,7 @@ class WechatEngine(BaseEngine):
     def __init__(self, main_engine: MainEngine, event_engine: EventEngine) -> None: ...
 ```
 
-微信通知子引擎（`engine_name = "wechat"`），读取 `.vntrader/wechat_setting.json` 配置并通过后台线程推送微信消息。
+微信通知子引擎（`engine_name = "wechat"`），读取`.vntrader/wechat_setting.json`配置并通过后台线程推送微信消息。
 
 ### 方法
 

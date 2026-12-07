@@ -21,7 +21,7 @@ class BaseGateway(ABC):
 
 | 属性名 | 类型 | 说明 |
 | --- | --- | --- |
-| `default_name` | `str` | 接口默认名称（如 `"CTP"`） |
+| `default_name` | `str` | 接口默认名称（如`"CTP"`） |
 | `default_setting` | `dict[str, str \| int \| float \| bool]` | 连接配置字段及默认值字典 |
 | `exchanges` | `list[Exchange]` | 该接口支持的交易所枚举列表 |
 | `event_engine` | `EventEngine` | 关联的事件驱动引擎实例 |
@@ -55,7 +55,7 @@ def query_position(self) -> None
 - `connect(setting)`：传入连接配置并发起柜台登录与初始查询。
 - `close()`：断开连接并释放底层资源。
 - `subscribe(req)`：订阅指定合约实时行情。
-- `send_order(req)`：发送委托请求并返回本地委托号 `vt_orderid`。
+- `send_order(req)`：发送委托请求并返回本地委托号`vt_orderid`。
 - `cancel_order(req)`：发送撤单请求。
 - `query_account()` / `query_position()`：主动查询资金账户或持仓信息。
 
@@ -68,9 +68,9 @@ def query_history(self, req: HistoryRequest) -> list[BarData]
 def get_default_setting(self) -> dict[str, str | int | float | bool]
 ```
 
-- `send_quote(req)` / `cancel_quote(req)`：发送双边报价（默认返回 `""`）或撤销报价。
-- `query_history(req)`：查询柜台历史 K 线数据（默认返回 `[]`）。
-- `get_default_setting()`：返回类属性 `default_setting`。
+- `send_quote(req)` / `cancel_quote(req)`：发送双边报价（默认返回`""`）或撤销报价。
+- `query_history(req)`：查询柜台历史K线数据（默认返回`[]`）。
+- `get_default_setting()`：返回类属性`default_setting`。
 
 ### 事件推送回调方法
 
@@ -87,9 +87,9 @@ def on_log(self, log: LogData) -> None
 def write_log(self, msg: str) -> None
 ```
 
-- `on_event(type, data)`：构造 `Event(type, data)` 并推入 `event_engine`。
-- `on_tick` / `on_trade` / `on_position` / `on_quote`：同时推入对应全市场事件与 `+ data.vt_symbol` 定向事件。
-- `on_order(order)`：同时推入 `EVENT_ORDER` 与 `EVENT_ORDER + order.vt_orderid`。
-- `on_account(account)`：同时推入 `EVENT_ACCOUNT` 与 `EVENT_ACCOUNT + account.vt_accountid`。
-- `on_contract(contract)` / `on_log(log)`：推入 `EVENT_CONTRACT` 或 `EVENT_LOG` 事件。
-- `write_log(msg)`：使用当前 `gateway_name` 构造 `LogData` 并调用 `on_log`。
+- `on_event(type, data)`：构造`Event(type, data)`并推入`event_engine`。
+- `on_tick` / `on_trade` / `on_position` / `on_quote`：同时推入对应全市场事件与`+ data.vt_symbol`定向事件。
+- `on_order(order)`：同时推入`EVENT_ORDER`与`EVENT_ORDER + order.vt_orderid`。
+- `on_account(account)`：同时推入`EVENT_ACCOUNT`与`EVENT_ACCOUNT + account.vt_accountid`。
+- `on_contract(contract)` / `on_log(log)`：推入`EVENT_CONTRACT`或`EVENT_LOG`事件。
+- `write_log(msg)`：使用当前`gateway_name`构造`LogData`并调用`on_log`。
