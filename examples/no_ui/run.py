@@ -75,7 +75,7 @@ def run_child() -> None:
     main_engine.connect(ctp_setting, "CTP")
     logger.info("连接CTP接口")
 
-    sleep(10)
+    sleep(60)
 
     cta_engine.init_engine()
     logger.info("CTA策略初始化完成")

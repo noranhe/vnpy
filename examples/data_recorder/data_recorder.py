@@ -126,8 +126,8 @@ def run_recorder() -> None:
     # 连接CTP接口并登录，第一个参数是接口设置，第二个参数是接口名称
     main_engine.connect(ctp_setting, CtpGateway.default_name)
 
-    # 等待30秒，CTP接口连接后需要一段时间来完成初始化
-    sleep(30)
+    # 等待60秒，CTP接口连接后需要一段时间来完成合约信息查询
+    sleep(60)
 
     # 提示用户程序已经开始运行，用户可以根据需要随时退出
     input(">>>>>> 高频行情数据录制已启动，正在记录数据。按回车键退出程序 <<<<<<")

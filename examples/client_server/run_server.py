@@ -59,7 +59,7 @@ def main_terminal() -> None:
     # 产品名称、授权编码、产品信息。柜台环境填“实盘”或“测试”，省略时按实盘连接。
     setting: dict = load_json("connect_ctp.json")
     main_engine.connect(setting, "CTP")
-    sleep(10)
+    sleep(60)
 
     rep_address: str = "tcp://127.0.0.1:2014"
     pub_address: str = "tcp://127.0.0.1:4102"

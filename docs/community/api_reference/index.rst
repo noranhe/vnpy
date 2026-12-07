@@ -14,3 +14,6 @@ API Reference
    datafeed.md
    utility.md
    optimize.md
+   cta_template.md
+   portfolio_template.md
+   spread_template.md
